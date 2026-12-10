@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.7
+
+- New attribute `bin_direction_short` on service sensors: *Hjul mot vägen* or *Hjul från väg* instead of NVOA's long text. `bin_direction` is unchanged.
+
 ## 0.1.6
 
 - New option **Pickup done at** (*Hämtning klar kl.*): on the pickup day, *Pickup soon* turns off at this time instead of at midnight. Empty by default, which keeps the previous behaviour.

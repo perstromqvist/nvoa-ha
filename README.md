@@ -106,7 +106,8 @@ All entities belong to one device per address (`NVOA <street>`). Entity IDs belo
 | `days_until` | `3` | Days until the pickup. |
 | `service_id` | `244239` | NVOA's ID for the service the sensor currently follows. |
 | `frequency` | `Fredag udda vecka` | Pickup rhythm as NVOA describes it. |
-| `bin_direction` | `Handtag och hjul ut mot vägen` | How the bin should be placed. |
+| `bin_direction` | `Handtag och hjul ut mot vägen` | How the bin should be placed, as NVOA words it. |
+| `bin_direction_short` | `Hjul mot vägen` | Short version for narrow screens: `Hjul mot vägen` or `Hjul från väg`. Unknown wordings are kept, minus the *Handtag och* prefix. |
 | `bin_size` | `240 L` | Bin volume. |
 | `bin_type` | `Tvåfackskärl` | Container type. |
 | `number_of_bins` | `1` | Number of bins. |

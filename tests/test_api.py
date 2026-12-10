@@ -54,3 +54,13 @@ async def test_building_id():
     assert parse_building_id(addr) == "123456"
     assert address_without_id(addr) == "Storgatan 1, Saltsjö-Boo"
     assert parse_building_id("no id") is None
+
+
+def test_short_bin_direction():
+    from custom_components.nvoa.api import short_bin_direction
+
+    assert short_bin_direction("Handtag och hjul ut mot vägen") == "Hjul mot vägen"
+    assert short_bin_direction("Handtag och hjul vänt mot fastighet") == "Hjul från väg"
+    assert short_bin_direction("Handtag och hjul åt sidan") == "Hjul åt sidan"
+    assert short_bin_direction(None) is None
+    assert short_bin_direction("") is None

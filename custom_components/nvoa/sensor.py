@@ -12,7 +12,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .api import WasteService
+from .api import WasteService, short_bin_direction
 from .const import DOMAIN
 from .coordinator import NvoaConfigEntry, NvoaCoordinator
 from .entity import NvoaEntity
@@ -168,6 +168,7 @@ class NvoaServiceSensor(NvoaEntity, SensorEntity):
                 {
                     "frequency": info.frequency,
                     "bin_direction": info.bin_direction,
+                    "bin_direction_short": short_bin_direction(info.bin_direction),
                     "bin_size": info.bin_size,
                     "bin_type": info.bin_type,
                     "number_of_bins": info.number_of_bins,

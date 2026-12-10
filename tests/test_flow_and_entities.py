@@ -137,6 +137,9 @@ async def test_entities(
     assert mat.attributes["days_until"] == 1
     assert mat.attributes["frequency"] == "Fredag udda vecka"
     assert mat.attributes["bin_size"] == "240 L"
+    assert mat.attributes["bin_direction_short"] == "Hjul från väg"
+    plast = states["sensor.nvoa_exempelvagen_1_plast_papper"]
+    assert plast.attributes["bin_direction_short"] == "Hjul mot vägen"
 
     nxt = states["sensor.nvoa_exempelvagen_1_next_pickup"]
     assert nxt.state == "2026-10-23"

@@ -57,6 +57,24 @@ class WasteService:
     stop_date: date | None
 
 
+def short_bin_direction(text: str | None) -> str | None:
+    """Short label for NVOA's bin direction text, for narrow screens.
+
+    'Handtag och hjul ut mot vägen'      -> 'Hjul mot vägen'
+    'Handtag och hjul vänt mot fastighet' -> 'Hjul från väg'
+    Unknown wordings drop the 'Handtag och' prefix and are otherwise kept.
+    """
+    if not text:
+        return None
+    lowered = text.casefold()
+    if "fastighet" in lowered:
+        return "Hjul från väg"
+    if "mot vägen" in lowered or "mot väg" in lowered:
+        return "Hjul mot vägen"
+    shortened = re.sub(r"^\s*handtag och\s+", "", text, flags=re.IGNORECASE).strip()
+    return shortened[:1].upper() + shortened[1:] if shortened else None
+
+
 def parse_building_id(address: str) -> str | None:
     """Return the trailing building id, e.g. 'Storgatan 1, Saltsjö-Boo (123456)'."""
     match = _BUILDING_ID.search(address)
