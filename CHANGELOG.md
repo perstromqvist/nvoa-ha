@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Two dashboard cards, loaded by the integration itself: `nvoa-card` with every bin at an address and a reminder the day before, and `nvoa-bin-card` for a single bin. Both have a visual editor, in Swedish and English.
+- New attribute `waste_type` on service sensors.
+
 ## 0.1.7
 
 - New attribute `bin_direction_short` on service sensors: *Hjul mot vägen* or *Hjul från väg* instead of NVOA's long text. `bin_direction` is unchanged.

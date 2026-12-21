@@ -162,6 +162,7 @@ class NvoaServiceSensor(NvoaEntity, SensorEntity):
                 self.coordinator.days_until(service.next_pickup) if service else None
             ),
             "service_id": self.bound_id,
+            "waste_type": self.waste_type,
         }
         if info is not None:
             attrs.update(
