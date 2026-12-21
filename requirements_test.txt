@@ -1,0 +1,6 @@
+# The tests run against Home Assistant 2026.10.4, with the versions it pins.
+# Change both lines together: each release of the first package is made for
+# one version of Home Assistant.
+-c https://raw.githubusercontent.com/home-assistant/core/2026.10.4/homeassistant/package_constraints.txt
+pytest-homeassistant-custom-component==0.13.375
+home-assistant-frontend

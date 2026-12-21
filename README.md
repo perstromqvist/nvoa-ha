@@ -221,7 +221,7 @@ logger:
 
 ## 🙋 Contributing
 
-Issues and pull requests are welcome. If you use a service type that gets a poor name, icon or attributes, open an issue with the `Description` and `WasteType` values from your schedule (or attach the diagnostics file). Tests run with `pytest` using [pytest-homeassistant-custom-component](https://github.com/MatthewFlamm/pytest-homeassistant-custom-component), and the tests of the cards with `node --test tests/card.test.mjs` (Node 22 or newer).
+Issues and pull requests are welcome. If you use a service type that gets a poor name, icon or attributes, open an issue with the `Description` and `WasteType` values from your schedule (or attach the diagnostics file). Install the test packages with `pip install -r requirements_test.txt` (Python 3.14). Tests run with `pytest` using [pytest-homeassistant-custom-component](https://github.com/MatthewFlamm/pytest-homeassistant-custom-component), and the tests of the cards with `node --test tests/card.test.mjs` (Node 22 or newer).
 
 ## 📄 License
 
