@@ -19,7 +19,7 @@
     <img src="https://img.shields.io/github/license/perstromqvist/nvoa-ha?style=for-the-badge" alt="License">
   </a>
   <a href="https://www.home-assistant.io/">
-    <img src="https://img.shields.io/badge/Home%20Assistant-2024.11%2B-blueviolet?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant 2024.11+">
+    <img src="https://img.shields.io/badge/Home%20Assistant-2025.3%2B-blueviolet?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant 2025.3+">
   </a>
   <img src="https://img.shields.io/badge/Coding%20by-Claude-D97757?style=for-the-badge" alt="Coding by Claude">
 </p>
@@ -60,7 +60,7 @@ NVOA only exposes the **next** pickup date per service, not a full calendar. Whe
 
 ## 📋 Requirements
 
-- Home Assistant **2024.11.0** or newer
+- Home Assistant **2025.3.0** or newer
 - [HACS](https://hacs.xyz/) (or manual installation)
 - A residential address in Nacka kommun that has a waste service with NVOA
 

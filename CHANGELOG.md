@@ -4,6 +4,7 @@
 
 - Two dashboard cards, loaded by the integration itself: `nvoa-card` with every bin at an address and a reminder the day before, and `nvoa-bin-card` for a single bin. Both have a visual editor, in Swedish and English.
 - New attribute `waste_type` on service sensors.
+- The minimum Home Assistant version is now stated as 2025.3. The sensors already needed it: 2024.11 could not load them.
 
 ## 0.1.7
 
