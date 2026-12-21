@@ -17,7 +17,11 @@ from .api import NvoaClient
 from .const import CARD_URL, DOMAIN, IMAGES_URL
 from .coordinator import NvoaConfigEntry, NvoaCoordinator
 
-PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.BINARY_SENSOR]
+PLATFORMS: list[Platform] = [
+    Platform.BINARY_SENSOR,
+    Platform.CALENDAR,
+    Platform.SENSOR,
+]
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 

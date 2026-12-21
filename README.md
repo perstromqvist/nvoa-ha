@@ -45,6 +45,7 @@ A read-only custom Home Assistant integration for household waste collection in 
 - **Notification-ready binary sensor.** "Pickup soon" turns on a configurable number of days before a pickup. Trigger your automations on it instead of writing date maths in templates.
 - **Bin details as attributes.** Size, type, number of bins, pickup rhythm and which way the bin handle should face.
 - **Always current.** Data is refreshed every 6 hours and re-evaluated just after midnight, so "days until" is right without extra API calls.
+- **Calendar.** The next pickup of every service in Home Assistant's calendar.
 - **Dashboard cards.** Two cards with a drawing of every bin, a countdown and a reminder the day before. They load by themselves.
 - **Swedish and English UI.**
 
@@ -96,6 +97,7 @@ All entities belong to one device per address (`NVOA <street>`). Entity IDs belo
 | `sensor.nvoa_storgatan_1_mat_rest` | date | Same, for each additional service (Plast/Papper, Glas OF/FG and so on). |
 | `sensor.nvoa_storgatan_1_next_pickup` | date | Earliest upcoming pickup across all services. |
 | `binary_sensor.nvoa_storgatan_1_pickup_soon` | on/off | On from *N* days before a pickup until the pickup is done (end of the pickup day, or the *Pickup done at* time). |
+| `calendar.nvoa_storgatan_1_pickups` | calendar | The next pickup of every service as an all-day event. NVOA does not publish later dates. |
 
 ### Attributes
 
