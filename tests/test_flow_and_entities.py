@@ -239,9 +239,12 @@ async def test_diagnostics(hass: HomeAssistant, search_payload, schedule_payload
     from custom_components.nvoa.diagnostics import async_get_config_entry_diagnostics
 
     entry = await _setup(hass, search_payload, schedule_payload)
+    entry.runtime_data.client.last_schedule_payload = schedule_payload
     diag = await async_get_config_entry_diagnostics(hass, entry)
     assert diag["entry"]["data"][CONF_ADDRESS] == "**REDACTED**"
     assert "244239" in diag["services"]
+    raw = diag["raw_schedule"]["RhServices"]
+    assert {service["BuildingID"] for service in raw} == {"**REDACTED**"}
 
 
 async def test_pickup_done_time(
