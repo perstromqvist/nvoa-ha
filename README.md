@@ -19,7 +19,7 @@
     <img src="https://img.shields.io/github/license/perstromqvist/nvoa-ha?style=for-the-badge" alt="License">
   </a>
   <a href="https://www.home-assistant.io/">
-    <img src="https://img.shields.io/badge/Home%20Assistant-2024.11%2B-blueviolet?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant 2024.11+">
+    <img src="https://img.shields.io/badge/Home%20Assistant-2025.3%2B-blueviolet?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant 2025.3+">
   </a>
   <img src="https://img.shields.io/badge/Coding%20by-Claude-D97757?style=for-the-badge" alt="Coding by Claude">
 </p>
@@ -45,6 +45,8 @@ A read-only custom Home Assistant integration for household waste collection in 
 - **Notification-ready binary sensor.** "Pickup soon" turns on a configurable number of days before a pickup. Trigger your automations on it instead of writing date maths in templates.
 - **Bin details as attributes.** Size, type, number of bins, pickup rhythm and which way the bin handle should face.
 - **Always current.** Data is refreshed every 6 hours and re-evaluated just after midnight, so "days until" is right without extra API calls.
+- **Calendar.** The next pickup of every service in Home Assistant's calendar.
+- **Dashboard cards.** Two cards with a drawing of every bin, a countdown and a reminder the day before. They load by themselves.
 - **Swedish and English UI.**
 
 ## 🧠 How it works
@@ -59,7 +61,7 @@ NVOA only exposes the **next** pickup date per service, not a full calendar. Whe
 
 ## 📋 Requirements
 
-- Home Assistant **2024.11.0** or newer
+- Home Assistant **2025.3.0** or newer
 - [HACS](https://hacs.xyz/) (or manual installation)
 - A residential address in Nacka kommun that has a waste service with NVOA
 
@@ -95,6 +97,7 @@ All entities belong to one device per address (`NVOA <street>`). Entity IDs belo
 | `sensor.nvoa_storgatan_1_mat_rest` | date | Same, for each additional service (Plast/Papper, Glas OF/FG and so on). |
 | `sensor.nvoa_storgatan_1_next_pickup` | date | Earliest upcoming pickup across all services. |
 | `binary_sensor.nvoa_storgatan_1_pickup_soon` | on/off | On from *N* days before a pickup until the pickup is done (end of the pickup day, or the *Pickup done at* time). |
+| `calendar.nvoa_storgatan_1_pickups` | calendar | The next pickup of every service as an all-day event. NVOA does not publish later dates. |
 
 ### Attributes
 
@@ -105,6 +108,7 @@ All entities belong to one device per address (`NVOA <street>`). Entity IDs belo
 | `scheduled` | `true` | Whether NVOA currently has a pickup scheduled for the service. |
 | `days_until` | `3` | Days until the pickup. |
 | `service_id` | `244239` | NVOA's ID for the service the sensor currently follows. |
+| `waste_type` | `Mat/Rest` | What NVOA calls the waste, also if you rename the sensor. |
 | `frequency` | `Fredag udda vecka` | Pickup rhythm as NVOA describes it. |
 | `bin_direction` | `Handtag och hjul ut mot vägen` | How the bin should be placed, as NVOA words it. |
 | `bin_direction_short` | `Hjul mot vägen` | Short version for narrow screens: `Hjul mot vägen` or `Hjul från väg`. Unknown wordings are kept, minus the *Handtag och* prefix. |
@@ -128,6 +132,36 @@ Open **Configure** on the integration:
 | Pickup done at | *empty* | Time when your bins are usually emptied, e.g. `08:00`. On the pickup day, *Pickup soon* turns off at this time instead of at midnight. Leave empty to keep it on all day. |
 
 The sensor changes state at about 00:05, so with `1` it is on for the whole day before the pickup and the pickup day itself, up to *Pickup done at* if set. The date sensors are not affected: they show today's date for the whole pickup day.
+
+## 🖼️ Dashboard cards
+
+The integration comes with two cards. Home Assistant loads them by itself, so there is no dashboard resource to add. Edit a dashboard, select **Add card** and search for **NVOA**. Both cards can be set up in the visual editor. After installing or updating, restart Home Assistant and reload the browser.
+
+<img src="docs/images/card.png" alt="The NVOA card in Swedish: a reminder that Mat/Rest and Restavfall are collected tomorrow, and a tile for each of four bins with its drawing, size, direction, date and countdown." width="435">
+
+### All bins at an address
+
+```yaml
+type: custom:nvoa-card
+device_id: ""          # optional, the first address when empty
+title: ""              # optional, the street when empty
+layout: tiles          # optional: tiles or list
+show_header: true      # optional
+show_banner: true      # optional, the reminder the day before and on the day
+show_direction: true   # optional, which way the bin should face
+hide:                  # optional, services not to show
+  - sensor.nvoa_storgatan_1_restavfall
+```
+
+If *Pickup done at* is set, today's reminder goes away at that time.
+
+### One bin
+
+```yaml
+type: custom:nvoa-bin-card
+entity: sensor.nvoa_storgatan_1_mat_rest
+name: ""               # optional
+```
 
 ## 🤖 Examples
 
@@ -154,7 +188,7 @@ automation:
             {{ state_attr('binary_sensor.nvoa_storgatan_1_pickup_soon', 'types') | join(', ') }}
 ```
 
-### Dashboard card
+### Markdown card
 
 ```yaml
 type: markdown
@@ -189,7 +223,7 @@ logger:
 
 ## 🙋 Contributing
 
-Issues and pull requests are welcome. If you use a service type that gets a poor name, icon or attributes, open an issue with the `Description` and `WasteType` values from your schedule (or attach the diagnostics file). Tests run with `pytest` using [pytest-homeassistant-custom-component](https://github.com/MatthewFlamm/pytest-homeassistant-custom-component).
+Issues and pull requests are welcome. If you use a service type that gets a poor name, icon or attributes, open an issue with the `Description` and `WasteType` values from your schedule (or attach the diagnostics file). Install the test packages with `pip install -r requirements_test.txt` (Python 3.14). Tests run with `pytest` using [pytest-homeassistant-custom-component](https://github.com/MatthewFlamm/pytest-homeassistant-custom-component), and the tests of the cards with `node --test tests/card.test.mjs` (Node 22 or newer).
 
 ## 📄 License
 

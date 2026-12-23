@@ -36,4 +36,8 @@ REQUEST_HEADERS: Final = {
     "Accept": "application/json, text/javascript, */*; q=0.01",
 }
 
+# Where Home Assistant serves the dashboard cards and their drawings.
+CARD_URL: Final = f"/{DOMAIN}/nvoa-card.js"
+IMAGES_URL: Final = f"/{DOMAIN}/images"
+
 MANUFACTURER: Final = "Nacka Vatten och Avfall"

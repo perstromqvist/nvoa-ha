@@ -62,6 +62,11 @@
         "name": "Next pickup"
       }
     },
+    "calendar": {
+      "pickups": {
+        "name": "Pickups"
+      }
+    },
     "binary_sensor": {
       "pickup_soon": {
         "name": "Pickup soon"

@@ -16,6 +16,7 @@ TO_REDACT = {
     CONF_BUILDING_ID,
     "Address",
     "Adress",
+    "BuildingID",
     "BuildingId",
     "CustomerName",
     "CustomerNumber",
